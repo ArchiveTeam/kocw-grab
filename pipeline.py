@@ -67,7 +67,7 @@ if not WGET_AT:
 #
 # Update this each time you make a non-cosmetic change.
 # It will be added to the WARC files and reported to the tracker.
-VERSION = '20261218.01'
+VERSION = '20261218.02'
 TRACKER_ID = 'kocw'
 TRACKER_HOST = 'legacy-api.arpa.li'
 MULTI_ITEM_SIZE = 100
@@ -355,7 +355,7 @@ class WgetArgs(object):
             '--recursive', '--level=inf',
             '--no-parent',
             '--page-requisites',
-            '--timeout', '60',
+            '--timeout', '120',
             '--connect-timeout', '10',
             '--tries', 'inf',
             '--span-hosts',
