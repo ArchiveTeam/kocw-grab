@@ -1259,7 +1259,7 @@ wget.callbacks.write_to_warc = function(url, http_stat)
       or string.match(newloc, "^https?://www%.riss%.kr/fobidden%.html") then
       return false
     end
-  else
+  elseif status_code ~= 404 and status_code ~= 410 then
     return false
   end
 
@@ -1307,7 +1307,7 @@ wget.callbacks.httploop_result = function(url, err, http_stat)
         path = "contents4/" .. path
       end
       allowed("http://contents.kocw.or.kr/" .. path)
-    elseif status_code == 404
+    elseif (status_code == 404 or status_code == 410)
       and (
         string.match(url["url"], "/html/")
         or string.match(url["url"], "/ucampus/")
@@ -1335,7 +1335,7 @@ wget.callbacks.httploop_result = function(url, err, http_stat)
     io.stdout:flush()
     tries = tries + 1
     local maxtries = 5
-    if status_code == 404 or abortgrab then
+    if status_code == 404 or status_code == 410 or abortgrab then
       maxtries = 0
     end
     if tries > maxtries then
@@ -1359,12 +1359,13 @@ wget.callbacks.httploop_result = function(url, err, http_stat)
 
   os.execute("sleep " .. tostring(sleep_time))
 
-  if abortgrab then
+  if abortgrab or status_code == 404 or status_code == 410 then
     local path = string.match(url["url"], "^https?://vod3%.kocw%.net/media/(v/lec/[^%?]+%.mp4)$")
     if path
       and url["url"] == context["entry_url"]
       and (
         status_code == 404
+        or status_code == 410
         or status_code == 0
         or status_code == 200
         or (
